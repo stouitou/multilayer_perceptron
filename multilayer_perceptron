@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+VENV_DIR="$PROJECT_DIR/.venv"
+REQUIREMENTS_FILE="$PROJECT_DIR/requirements.txt"
+HASH_FILE="$VENV_DIR/.requirements.sha256"
+
+if [ ! -d "$VENV_DIR" ]; then
+    echo "Creating virtual environment..."
+    python -m venv "$VENV_DIR"
+fi
+PYTHON="$VENV_DIR/bin/python"
+
+if [ -f "$REQUIREMENTS_FILE" ]; then
+    CURRENT_HASH=$(sha256sum "$REQUIREMENTS_FILE" | awk '{print $1}')
+    STORED_HASH=$(cat "$HASH_FILE" 2>/dev/null || echo "")
+
+    if [ "$CURRENT_HASH" != "$STORED_HASH" ]; then
+        echo "Installing or updating dependencies..."
+        "$PYTHON" -m pip install --upgrade pip
+        "$PYTHON" -m pip install -r "$REQUIREMENTS_FILE"
+        echo "$CURRENT_HASH" > "$HASH_FILE"
+    else
+        echo "Dependencies are already up to date."
+    fi
+fi
+
+PYTHONPATH="$PROJECT_DIR" "$PYTHON" -m src.analysis.describe $@
