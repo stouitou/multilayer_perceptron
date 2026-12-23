@@ -39,7 +39,7 @@ def _ft_max(
     return result
 
 
-def _ft_mean(
+def ft_mean(
         args: list[int | float]
 ) -> float | None:
 
@@ -119,7 +119,7 @@ def _ft_var(
     if len(args) == 1:
         return 0.0
 
-    mean = _ft_mean(args)
+    mean = ft_mean(args)
     result = 0
     for x in range(len(args)):
         result += (args[x] - mean) ** 2
@@ -128,7 +128,7 @@ def _ft_var(
     return result
 
 
-def _ft_std(
+def ft_std(
         args: list[int | float]
 ) -> float | None:
 
@@ -199,9 +199,9 @@ def get_statistics(
 
             statistics[subject] = [
                 len(non_null_values),
-                _ft_mean(data),
+                ft_mean(data),
                 _ft_var(data),
-                _ft_std(data),
+                ft_std(data),
                 _ft_min(data),
                 percentiles[0],
                 percentiles[1],

@@ -27,4 +27,4 @@ if [ -f "$REQUIREMENTS_FILE" ]; then
     fi
 fi
 
-PYTHONPATH="$PROJECT_DIR" "$PYTHON" -m src.analysis.describe $@
+PYTHONPATH="$PROJECT_DIR" "$PYTHON" -m src.visualization.pair_plot $@

@@ -11,7 +11,7 @@ def load_csv_dataset(
         if not path.suffix == ".csv":
             raise ValueError("file must have .csv extension")
 
-        df = pd.read_csv(path)
+        df = pd.read_csv(path, header=None)
         print(f"Loading dataset of dimensions {df.shape}")
 
         return df
@@ -26,3 +26,16 @@ def load_csv_dataset(
         print("Permission error:", error)
 
     return None
+
+
+def get_features(
+        dataset: pd.DataFrame
+) -> list[str]:
+
+    features: list[str] = []
+
+    for column_name, column in dataset.items():
+        if column.dtype == float:
+            features.append(column_name)
+
+    return features
