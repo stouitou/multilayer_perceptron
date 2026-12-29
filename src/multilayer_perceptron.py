@@ -2,6 +2,7 @@ import sys
 import pandas as pd
 from src.analysis.describe import describe
 from src.helpers.data import load_csv_dataset
+from src.preparation.dataset_division import dataset_division
 from src.visualization.pair_plot import pair_plot
 
 
@@ -24,6 +25,10 @@ def main(
         return 1
 
     pair_plot(dataset)
+
+    dataset_division(dataset)
+    # Training program with learning curve (loss), saves weights and bias at the end
+    # prediction program (accuracy curve) loads the weights and evaluate using the binary cross entropy function
 
     return 0
 
