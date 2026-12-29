@@ -189,15 +189,9 @@ def get_statistics(
             non_null_values = column.dropna()
             data = list(non_null_values)
 
-            subject = (
-                column_name
-                if len(column_name) < 15
-                else column_name[:12] + "..."
-            )
-
             percentiles = _ft_percentile(data)
 
-            statistics[subject] = [
+            statistics[column_name] = [
                 len(non_null_values),
                 ft_mean(data),
                 _ft_var(data),
